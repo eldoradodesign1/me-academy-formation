@@ -18,3 +18,5 @@
 - [x] Retirer tout fond résiduel, contour carré et halo de la version monochrome blanche du pictogramme Mon Essentiel.
 - [x] Créer un favicon transparent et net dérivé du pictogramme détouré.
 - [x] Référencer le favicon et les logos corrigés dans ME Academy, puis contrôler leur rendu sur fond clair et sombre.
+- [x] Extraire déterministiquement le pictogramme depuis le logo source et créer des PNG à canal alpha réel, sans damier incorporé.
+- [x] Référencer les PNG alpha réels dans l’interface et le favicon, puis contrôler le rendu sombre.
