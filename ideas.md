@@ -74,3 +74,5 @@ Le **bleu vague `#2589C5`** est la couleur propriétaire de ME Academy. Il est s
 - Le logo Mon Essentiel est l’ancre de marque visible des écrans d’accueil et de navigation, toujours associé à la signature **ME Academy by Eldo**.
 - Les étapes du parcours sont reliées par des arcs et courants ondulés inspirés du mouvement du logo ; une ligne droite seule ne peut pas devenir le motif principal de progression.
 - Le corail `#FF8A76` est réservé aux appels à l’action majeurs, aux validations et aux moments d’énergie, afin de conserver sa valeur de signal chaud.
+- Les commandes visibles sont construites spécifiquement pour ME Academy ; les composants de toolkit et les contrôles natifs visuels ne sont pas utilisés pour les sélecteurs, cases, radios, curseurs, calendriers ou barres de défilement.
+- La marque Mon Essentiel utilise une version couleur sur les surfaces claires et une version blanche sur les surfaces sombres, contrôlées par le sélecteur de thème personnalisé.

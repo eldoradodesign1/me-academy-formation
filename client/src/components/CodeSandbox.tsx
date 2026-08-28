@@ -1,6 +1,6 @@
-/** Courants vivants — atelier HTML/CSS/JS isolé dans un iframe sandboxé, orienté expérimentation immédiate. */
-import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Braces, CheckCircle2, Code2, Eye, Play, RotateCcw, Save, Sparkles, TerminalSquare } from "lucide-react";
+/** ME Academy by Eldo — atelier HTML/CSS/JS isolé, avec éditeurs et sélecteur entièrement dessinés sur mesure. */
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Braces, Check, CheckCircle2, ChevronDown, Code2, Eye, Play, RotateCcw, Save, Sparkles, TerminalSquare } from "lucide-react";
 
 type Template = { id: string; label: string; html: string; css: string; js: string; note: string };
 const storageKey = "me-academy-sandbox-v1";
@@ -51,6 +51,7 @@ export function CodeSandbox({ practicePrompt }: { practicePrompt: string }) {
   const [js, setJs] = useState(remembered?.js || initialTemplate.js);
   const [running, setRunning] = useState({ html: remembered?.html || initialTemplate.html, css: remembered?.css || initialTemplate.css, js: remembered?.js || initialTemplate.js });
   const [messages, setMessages] = useState<string[]>(["Prêt. Modifiez le code puis exécutez l’aperçu."]);
+  const [templateOpen, setTemplateOpen] = useState(false);
   const activeTemplate = templates.find((template) => template.id === templateId) || templates[0];
   const srcDoc = useMemo(() => documentFrom(running.html, running.css, running.js), [running]);
 
@@ -66,7 +67,7 @@ export function CodeSandbox({ practicePrompt }: { practicePrompt: string }) {
 
   function applyTemplate(id: string) {
     const selected = templates.find((template) => template.id === id) || templates[0];
-    setTemplateId(id); setHtml(selected.html); setCss(selected.css); setJs(selected.js);
+    setTemplateId(id); setHtml(selected.html); setCss(selected.css); setJs(selected.js); setTemplateOpen(false);
     setRunning({ html: selected.html, css: selected.css, js: selected.js });
     setMessages([`Modèle « ${selected.label} » chargé. Lisez-le avant de le modifier.`]);
   }
@@ -77,11 +78,13 @@ export function CodeSandbox({ practicePrompt }: { practicePrompt: string }) {
   return <section className="code-sandbox" aria-label="Bac à sable de pratique">
     <div className="sandbox-header"><div><p className="sandbox-kicker"><Sparkles size={15} /> ATELIER PRATIQUE</p><h2>Écrivez, exécutez, observez.</h2><p>Ce bac à sable est isolé du reste de ME Academy. Il exécute uniquement votre HTML, votre CSS et votre JavaScript dans l’aperçu ci-dessous. N’y collez jamais de mot de passe, clé ou donnée réelle.</p></div><div className="sandbox-status"><span><CheckCircle2 size={15} /> Exécution isolée</span><span><Save size={15} /> Brouillon local</span></div></div>
     <div className="sandbox-challenge"><Braces size={20} /><div><strong>Défi lié à votre module</strong><p>{practicePrompt}</p></div></div>
-    <div className="sandbox-toolbar"><label>Modèle de départ<select value={templateId} onChange={(event) => applyTemplate(event.target.value)}>{templates.map((template) => <option key={template.id} value={template.id}>{template.label}</option>)}</select></label><p>{activeTemplate.note}</p><div><button onClick={reset}><RotateCcw size={15} /> Réinitialiser</button><button onClick={save}><Save size={15} /> Sauvegarder</button><button className="sandbox-run" onClick={run}><Play size={16} /> Exécuter</button></div></div>
+    <div className="sandbox-toolbar"><div className="template-picker"><span>Modèle de départ</span><button type="button" className={templateOpen ? "template-picker__trigger is-open" : "template-picker__trigger"} aria-haspopup="listbox" aria-expanded={templateOpen} onClick={() => setTemplateOpen((current) => !current)}>{activeTemplate.label}<ChevronDown size={15} /></button>{templateOpen && <div className="template-picker__menu" role="listbox" aria-label="Modèle de départ">{templates.map((template) => <button type="button" role="option" aria-selected={template.id === templateId} key={template.id} onClick={() => applyTemplate(template.id)}><span>{template.label}</span>{template.id === templateId && <Check size={14} />}</button>)}</div>}</div><p>{activeTemplate.note}</p><div><button onClick={reset}><RotateCcw size={15} /> Réinitialiser</button><button onClick={save}><Save size={15} /> Sauvegarder</button><button className="sandbox-run" onClick={run}><Play size={16} /> Exécuter</button></div></div>
     <div className="sandbox-grid"><div className="sandbox-editors"><Editor label="HTML" icon={<Code2 size={15} />} value={html} onChange={setHtml} hint="Structure et contenu de la page" /><Editor label="CSS" icon={<Sparkles size={15} />} value={css} onChange={setCss} hint="Couleur, espace et mise en page" /><Editor label="JavaScript" icon={<TerminalSquare size={15} />} value={js} onChange={setJs} hint="Comportement et interactions" /></div><div className="sandbox-preview"><div className="preview-label"><span><Eye size={15} /> Aperçu de votre page</span><small>iframe isolée</small></div><iframe title="Aperçu de votre code" sandbox="allow-scripts" srcDoc={srcDoc} /><div className="sandbox-console" aria-live="polite">{messages.map((message, index) => <p key={`${message}-${index}`}>{message}</p>)}</div></div></div>
   </section>;
 }
 
 function Editor({ label, icon, value, onChange, hint }: { label: string; icon: ReactNode; value: string; onChange: (value: string) => void; hint: string }) {
-  return <label className="sandbox-editor"><span><b>{icon}{label}</b><small>{hint}</small></span><textarea value={value} spellCheck={false} onChange={(event) => onChange(event.target.value)} aria-label={`Éditeur ${label}`} /></label>;
+  const editorRef = useRef<HTMLPreElement>(null);
+  useEffect(() => { if (editorRef.current && editorRef.current.innerText !== value) editorRef.current.innerText = value; }, [value]);
+  return <section className="sandbox-editor"><span><b>{icon}{label}</b><small>{hint}</small></span><pre ref={editorRef} className="sandbox-editor__surface" contentEditable suppressContentEditableWarning spellCheck={false} role="textbox" aria-multiline="true" aria-label={`Éditeur ${label}`} onInput={(event) => onChange(event.currentTarget.innerText)}>{value}</pre></section>;
 }

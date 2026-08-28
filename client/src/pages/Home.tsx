@@ -33,10 +33,12 @@ import {
 import { applicationAudits, courseModules, phaseDescriptions, type CourseModule } from "@/lib/courseData";
 import { deepDives } from "@/lib/deepDives";
 import { CodeSandbox } from "@/components/CodeSandbox";
+import { BrandLogo } from "@/components/BrandLogo";
+import { ThemeWaveToggle } from "@/components/ThemeWaveToggle";
 
 type View = "dashboard" | "course" | "audit" | "projects";
 type Progress = { completedModules: string[]; completedSteps: string[]; quizScores: Record<string, number> };
-const progressKey = "btl-academy-progress-v1";
+const progressKey = "me-academy-progress-v1";
 const initialProgress: Progress = { completedModules: [], completedSteps: [], quizScores: {} };
 
 function readProgress(): Progress {
@@ -64,6 +66,7 @@ export default function Home() {
   const [openSection, setOpenSection] = useState<"learn" | "mission" | "quiz">("learn");
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
   const activeModule = courseModules.find((module) => module.id === activeModuleId) || courseModules[0];
   const completedCount = progress.completedModules.length;
   const totalHours = "452 h";
@@ -121,10 +124,10 @@ export default function Home() {
   }
 
   function resetProgress() {
-    if (!window.confirm("Réinitialiser toutes les missions cochées et tous les résultats de quiz sur cet appareil ?")) return;
     setProgress(initialProgress);
     setAnswers({});
     setQuizSubmitted(false);
+    setConfirmReset(false);
   }
 
   const navItems: { id: View; label: string; icon: typeof LayoutDashboard }[] = [
@@ -138,7 +141,7 @@ export default function Home() {
     <div className="academy-shell">
       <aside className={`academy-sidebar ${mobileMenu ? "academy-sidebar--open" : ""}`}>
         <div className="sidebar-brand">
-          <img src="/manus-storage/me-academy-mon-essentiel-label_c0563db9.png" alt="Logo Mon Essentiel" className="brand-mark" />
+          <BrandLogo className="brand-mark" />
           <div><strong>ME <span className="brand-brace">A</span>CADEMY</strong><span>by Eldo · Mon Essentiel</span></div>
           <button className="mobile-close" onClick={() => setMobileMenu(false)} aria-label="Fermer le menu"><X size={20} /></button>
         </div>
@@ -156,7 +159,7 @@ export default function Home() {
             </button>;
           })}
         </div>
-        <div className="sidebar-footer"><p><ShieldCheck size={15} /> Progression locale</p><button onClick={resetProgress}>Réinitialiser cet appareil</button></div>
+        <div className="sidebar-footer"><p><ShieldCheck size={15} /> Progression locale</p><button onClick={() => setConfirmReset(true)}>Réinitialiser cet appareil</button></div>
       </aside>
       <div className="mobile-scrim" onClick={() => setMobileMenu(false)} />
 
@@ -164,7 +167,7 @@ export default function Home() {
         <header className="topbar">
           <button className="mobile-menu" onClick={() => setMobileMenu(true)} aria-label="Ouvrir le menu"><Menu size={21} /></button>
           <div className="topbar-crumb"><span>{view === "course" ? activeModule.phase : "ME Academy"}</span><b>{view === "dashboard" ? "Votre formation" : view === "audit" ? "Lecture des quatre dépôts" : view === "projects" ? "Feuille de route de reconstruction" : activeModule.title}</b></div>
-          <div className="topbar-status"><span className="status-quiet"><span /> sauvegarde locale active</span><button onClick={() => selectModule(activeModule.id)} className="continue-button">Reprendre <ArrowRight size={15} /></button></div>
+          <div className="topbar-status"><ThemeWaveToggle /><span className="status-quiet"><span /> sauvegarde locale active</span><button onClick={() => selectModule(activeModule.id)} className="continue-button">Reprendre <ArrowRight size={15} /></button></div>
         </header>
 
         {view === "dashboard" && <Dashboard progress={progress} phaseStats={phaseStats} completion={completion} completedCount={completedCount} totalHours={totalHours} onStart={() => selectModule(activeModule.id)} onSelect={selectModule} />}
@@ -172,15 +175,21 @@ export default function Home() {
         {view === "audit" && <AuditView onSelect={selectModule} />}
         {view === "projects" && <ProjectsView onSelect={selectModule} />}
       </main>
+      <ResetDialog isOpen={confirmReset} onCancel={() => setConfirmReset(false)} onConfirm={resetProgress} />
     </div>
   );
+}
+
+function ResetDialog({ isOpen, onCancel, onConfirm }: { isOpen: boolean; onCancel: () => void; onConfirm: () => void }) {
+  if (!isOpen) return null;
+  return <div className="me-dialog-backdrop" role="presentation" onMouseDown={onCancel}><section className="me-dialog" role="dialog" aria-modal="true" aria-labelledby="reset-dialog-title" onMouseDown={(event) => event.stopPropagation()}><span className="me-dialog__wave" aria-hidden="true"><i /><i /><i /></span><p className="eyebrow">DÉCISION À CONFIRMER</p><h2 id="reset-dialog-title">Réinitialiser votre progression ?</h2><p>Les missions cochées et les résultats de quiz enregistrés sur cet appareil seront effacés. Les cours et le bac à sable restent disponibles.</p><div><button className="me-dialog__cancel" type="button" onClick={onCancel}>Conserver ma progression</button><button className="me-dialog__confirm" type="button" onClick={onConfirm}>Oui, réinitialiser</button></div></section></div>;
 }
 
 function Dashboard({ progress, phaseStats, completion, completedCount, totalHours, onStart, onSelect }: { progress: Progress; phaseStats: Array<{ name: string; weeks: string; summary: string; total: number; done: number }>; completion: number; completedCount: number; totalHours: string; onStart: () => void; onSelect: (id: string) => void }) {
   const next = courseModules.find((module) => !progress.completedModules.includes(module.id)) || courseModules.at(-1)!;
   return <div className="page-wrap dashboard-page">
     <section className="course-hero">
-      <div className="hero-copy"><div className="hero-brand"><img src="/manus-storage/me-academy-mon-essentiel-label_c0563db9.png" alt="Mon Essentiel" /><span><b>ME Academy</b><i>by Eldo</i></span></div><p className="eyebrow"><Sparkles size={15} /> Programme complet · 32 semaines</p><h1>Construisez <em>pas à pas</em> quatre applications utiles.</h1><p>Un parcours immersif conçu pour une personne qui débute : on installe les outils, on apprend à coder, puis on reconstruit des applications opérationnelles avec leurs données, leurs règles et leurs livrables.</p><div className="hero-actions"><button className="action-button" onClick={onStart}><PlayCircle size={18} /> Commencer le parcours</button><a href="#jalons" className="text-action">Voir les jalons <ArrowRight size={16} /></a></div></div>
+      <div className="hero-copy"><div className="hero-brand"><BrandLogo className="hero-brand__logo" alt="Logo Mon Essentiel" /><span><b>ME Academy</b><i>by Eldo</i></span></div><p className="eyebrow"><Sparkles size={15} /> Programme complet · 32 semaines</p><h1>Construisez <em>pas à pas</em> quatre applications utiles.</h1><p>Un parcours immersif conçu pour une personne qui débute : on installe les outils, on apprend à coder, puis on reconstruit des applications opérationnelles avec leurs données, leurs règles et leurs livrables.</p><div className="hero-actions"><button className="action-button" onClick={onStart}><PlayCircle size={18} /> Commencer le parcours</button><a href="#jalons" className="text-action">Voir les jalons <ArrowRight size={16} /></a></div></div>
       <div className="hero-art"><img src="/manus-storage/btl-course-hero_50b0ec67.png" alt="Poste de travail de développement et carnet de planification" /><div className="workboard"><p><Code2 size={15} /> ME BUILD BOARD</p><div><span>01</span><b>Installer</b><i>Node + VS Code</i></div><div><span>02</span><b>Construire</b><i>HTML · CSS · JS</i></div><div><span>03</span><b>Livrer</b><i>Tests + GitHub</i></div></div><div className="hero-art__label"><span>PROCHAIN GESTE</span><b>{moduleLabel(next)} · {next.title}</b></div></div>
     </section>
 
@@ -217,7 +226,7 @@ function CourseView({ module, progress, answers, quizSubmitted, quizScore, quizC
 
         <article className={`mission-panel ${openSection === "mission" ? "is-open" : ""}`}><button className="panel-toggle" onClick={() => onOpen("mission")}><span><ClipboardCheck size={18} /> 02 · Mission pratique</span><ChevronDown size={18} /></button>{openSection === "mission" && <div className="panel-body"><div className="mission-heading"><span>MISSION À VERSIONNER</span><h2>{module.exercise.title}</h2><p>{module.exercise.scenario}</p></div><ol className="mission-steps">{module.exercise.steps.map((step, index) => { const id = `${module.id}-step-${index}`; const checked = progress.completedSteps.includes(id); return <li key={id}><button className={checked ? "step-check is-checked" : "step-check"} onClick={() => onToggleStep(module.id, index)} aria-pressed={checked}>{checked ? <Check size={15} /> : String(index + 1)}</button><span>{step}</span></li>; })}</ol><div className="outcome-box"><strong>Résultat attendu</strong><p>{module.exercise.expected}</p></div><div className="bonus-box"><Sparkles size={17} /><div><strong>Aller plus loin</strong><p>{module.exercise.bonus}</p></div></div></div>}</article>
 
-        <article className={`quiz-panel ${openSection === "quiz" ? "is-open" : ""}`}><button className="panel-toggle" onClick={() => onOpen("quiz")}><span><GraduationCap size={18} /> 03 · Quiz de validation</span><ChevronDown size={18} /></button>{openSection === "quiz" && <div className="panel-body"><div className="quiz-heading"><div><span>10 CAS PRATIQUES</span><h2>Décider comme un développeur fiable.</h2><p>Il faut {Math.ceil(module.quiz.length * 0.8)}/10 pour atteindre 80 %. Les explications apparaissent après la correction.</p></div>{score !== undefined && <div className={score >= 80 ? "score-stamp is-passed" : "score-stamp"}><b>{score}%</b><span>{score >= 80 ? "validation acquise" : "à reprendre"}</span></div>}</div><div className="quiz-list">{module.quiz.map((question, index) => <fieldset key={question.id} className={quizSubmitted ? (answers[question.id] === question.answer ? "quiz-question is-right" : "quiz-question is-wrong") : "quiz-question"}><legend><span>{String(index + 1).padStart(2, "0")}</span>{question.prompt}</legend><div>{question.options.map((option, optionIndex) => <label key={option} className={answers[question.id] === optionIndex ? "is-selected" : ""}><input type="radio" name={question.id} value={optionIndex} checked={answers[question.id] === optionIndex} onChange={() => onAnswer(question.id, optionIndex)} disabled={quizSubmitted} /><i />{option}</label>)}</div>{quizSubmitted && <p className="quiz-feedback"><CheckCircle2 size={16} /> {question.explanation}</p>}</fieldset>)}</div><div className="quiz-submit"><div><b>{Object.keys(answers).length}/{module.quiz.length} réponses</b><span>{Object.keys(answers).length < module.quiz.length ? "Répondez à tous les cas pour obtenir votre résultat." : "Prêt à corriger votre quiz."}</span></div><button className="action-button" disabled={Object.keys(answers).length !== module.quiz.length || quizSubmitted} onClick={onSubmit}>{quizSubmitted ? "Quiz corrigé" : "Corriger mes réponses"} <ArrowRight size={17} /></button></div>{quizSubmitted && score !== undefined && <div className={score >= 80 ? "completion-callout is-success" : "completion-callout"}><BadgeCheck size={21} /><div><strong>{score >= 80 ? "Vous avez atteint le seuil de validation." : "Le seuil de 80 % n’est pas encore atteint."}</strong><p>{score >= 80 ? "Cochez votre mission si elle est terminée, validez le module puis poursuivez la progression." : "Relisez les explications ci-dessus, reprenez la mission puis relancez le quiz pour progresser."}</p></div></div>}</div>}</article>
+        <article className={`quiz-panel ${openSection === "quiz" ? "is-open" : ""}`}><button className="panel-toggle" onClick={() => onOpen("quiz")}><span><GraduationCap size={18} /> 03 · Quiz de validation</span><ChevronDown size={18} /></button>{openSection === "quiz" && <div className="panel-body"><div className="quiz-heading"><div><span>10 CAS PRATIQUES</span><h2>Décider comme un développeur fiable.</h2><p>Il faut {Math.ceil(module.quiz.length * 0.8)}/10 pour atteindre 80 %. Les explications apparaissent après la correction.</p></div>{score !== undefined && <div className={score >= 80 ? "score-stamp is-passed" : "score-stamp"}><b>{score}%</b><span>{score >= 80 ? "validation acquise" : "à reprendre"}</span></div>}</div><div className="quiz-list">{module.quiz.map((question, index) => <section key={question.id} role="radiogroup" aria-labelledby={`${question.id}-title`} className={quizSubmitted ? (answers[question.id] === question.answer ? "quiz-question is-right" : "quiz-question is-wrong") : "quiz-question"}><h3 id={`${question.id}-title`}><span>{String(index + 1).padStart(2, "0")}</span>{question.prompt}</h3><div>{question.options.map((option, optionIndex) => <button type="button" key={option} role="radio" aria-checked={answers[question.id] === optionIndex} className={answers[question.id] === optionIndex ? "is-selected" : ""} onClick={() => onAnswer(question.id, optionIndex)} disabled={quizSubmitted}><i aria-hidden="true" />{option}</button>)}</div>{quizSubmitted && <p className="quiz-feedback"><CheckCircle2 size={16} /> {question.explanation}</p>}</section>)}</div><div className="quiz-submit"><div><b>{Object.keys(answers).length}/{module.quiz.length} réponses</b><span>{Object.keys(answers).length < module.quiz.length ? "Répondez à tous les cas pour obtenir votre résultat." : "Prêt à corriger votre quiz."}</span></div><button className="action-button" disabled={Object.keys(answers).length !== module.quiz.length || quizSubmitted} onClick={onSubmit}>{quizSubmitted ? "Quiz corrigé" : "Corriger mes réponses"} <ArrowRight size={17} /></button></div>{quizSubmitted && score !== undefined && <div className={score >= 80 ? "completion-callout is-success" : "completion-callout"}><BadgeCheck size={21} /><div><strong>{score >= 80 ? "Vous avez atteint le seuil de validation." : "Le seuil de 80 % n’est pas encore atteint."}</strong><p>{score >= 80 ? "Cochez votre mission si elle est terminée, validez le module puis poursuivez la progression." : "Relisez les explications ci-dessus, reprenez la mission puis relancez le quiz pour progresser."}</p></div></div>}</div>}</article>
       </div>
     </div>
 

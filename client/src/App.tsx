@@ -1,6 +1,4 @@
-/** Cahier de terrain — enveloppe claire d’une formation opérationnelle, appuyée par une navigation persistante. */
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
+/** ME Academy by Eldo — enveloppe immersive dotée de composants dessinés sur mesure et de thèmes adaptatifs. */
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -27,14 +25,8 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
+      <ThemeProvider defaultTheme="dark" switchable>
+        <Router />
       </ThemeProvider>
     </ErrorBoundary>
   );
