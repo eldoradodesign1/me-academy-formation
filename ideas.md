@@ -1,74 +1,76 @@
-# Direction artistique — Formation BTL : De zéro à quatre applications
+# Direction artistique — ME Academy by Eldo
 
 ## Trois pistes explorées
 
 | Thème | Très brève introduction | Probabilité |
 | --- | --- | --- |
-| **Cahier de terrain** | Une plateforme pédagogique inspirée d’un carnet de projet annoté, entre atelier de développement et tableau de bord opérationnel. Elle rend l’apprentissage concret, méthodique et rassurant. | 0,07 |
-| **Atelier typographique** | Une esthétique éditoriale lumineuse, proche d’un manuel de référence contemporain, où le code devient matière à lire et à construire. | 0,03 |
-| **Tableau de mission** | Une interface sombre et pragmatique qui reprend les codes d’un centre de pilotage, conçue pour suivre des jalons de formation. | 0,08 |
+| **Courants vivants** | Une académie immersive issue du langage visuel Mon Essentiel : dégradés océaniques, vagues, lumières fluides et surfaces de verre souple. | 0,06 |
+| **Laboratoire solaire** | Un atelier clair aux transparences ambrées, à la matière papier et aux gestes d’apprentissage rendus visibles. | 0,02 |
+| **Station d’apprentissage** | Une expérience nocturne à forte profondeur, qui évoque un espace de pilotage apaisé et animé de signaux organiques. | 0,09 |
 
-## Approche retenue : Cahier de terrain
+## Approche retenue : Courants vivants
 
 ### Mouvement de design
 
-La formation adopte une esthétique de **design éditorial fonctionnel**, inspirée des carnets d’atelier, des dossiers de production et des interfaces de gestion de projet bien structurées. Le résultat doit être exigeant mais accueillant : le débutant doit comprendre où il est, ce qu’il apprend et ce qu’il doit faire ensuite.
+ME Academy adopte un **organisme digital fluide**, inspiré par les vagues du logo Mon Essentiel et par les installations de lave lumineuse. La plateforme doit sembler habitée : des courants translucides traversent lentement des profondeurs bleu nuit sans altérer la concentration. Le résultat est plus proche d’une expérience d’apprentissage premium que d’un dossier statique ou d’un tableau de bord administratif.
 
 ### Principes directeurs
 
-1. **Progression visible** : chaque action pédagogique laisse une trace claire dans le parcours, avec objectifs, prérequis et validation explicite.
-2. **Apprentissage par la fabrication** : les explications sont toujours liées à un exercice, à un extrait de code ou à un résultat observable.
-3. **Lisibilité sans intimidation** : le langage est direct, les concepts sont fragmentés en gestes réalisables, et les zones denses sont hiérarchisées.
-4. **Contexte opérationnel** : les quatre applications étudiées servent de fil rouge et donnent un sens pratique à chaque compétence.
+1. **Immersion sans distraction** : les animations de fond créent une profondeur lente, jamais une agitation qui perturbe la lecture ou la pratique.
+2. **Souplesse tangible** : panneaux de verre, bordures aqueuses, rayons généreux, ombres diffusées et transitions fluides font paraître les outils accessibles.
+3. **Pédagogie en couches** : les explications alternent entre gestes simples, démonstrations annotées, erreurs fréquentes et pratique immédiate.
+4. **Construction visible** : le code et les résultats réels occupent une place centrale. Chaque apprenant doit pouvoir écrire, exécuter et vérifier au sein de l’académie.
 
 ### Philosophie couleur
 
-Le fond **ivoire papier** apaise l’entrée dans un sujet technique et évoque le support d’apprentissage. Un **bleu pétrole profond** porte les éléments de navigation, les extraits de code et les repères structurels afin d’inspirer confiance. Un **orange signal** ponctue les activités à faire, les jalons et les validations : il indique l’action, non la décoration. Des verts désaturés distinguent les acquis et les étapes terminées sans saturer l’écran.
+Le **bleu océan profond** inscrit la formation dans l’univers de Mon Essentiel, évoquant à la fois confiance et continuité. Un cyan liquide éclaire les interactions et la progression ; le violet mauve et un corail chaud apparaissent seulement dans les zones d’énergie et de validation. Les arrière-plans ne sont jamais noirs plats : ils associent couches de bleu, halos aquatiques et bulles lumineuses pour donner une impression de matière en mouvement.
 
 ### Paradigme de mise en page
 
-La page se présente comme un **carnet latéral continu** plutôt qu’une succession de cartes centrées. Une colonne-gouttière fixe sert de fil d’Ariane chronologique et de navigation par module. Le contenu principal s’organise en bandes asymétriques : titre et intention à gauche, apprentissage et manipulation à droite. Sur mobile, la chronologie devient un bandeau condensé et les activités se lisent dans l’ordre naturel.
+La navigation prend la forme d’une **rive de parcours** : une barre latérale translucide permet de garder la progression visible, tandis que le contenu apparaît dans de grands panneaux flottants arrondis. Les leçons longues utilisent une colonne de lecture et un panneau contextuel « Pratique maintenant » qui reste proche du contenu. Sur mobile, les onglets forment une nappe horizontale compacte et les panneaux se superposent naturellement.
 
 ### Éléments signature
 
-1. **Ligne de parcours verticale** : un trait bleu pétrole ponctué de jalons numérotés matérialise le chemin de la formation.
-2. **Étiquettes de terrain** : de petites annotations inclinées (« À faire », « À retenir », « Test terrain ») guident le regard et signalent le type d’activité.
-3. **Blocs code à marge annotée** : les extraits de code disposent d’une marge explicative, comme un cahier d’apprentissage commenté.
+1. **Lava lamp océanique** : trois blobs colorés se déplacent lentement en arrière-plan, avec un flou profond et des gradients bleus, cyan, mauves et corail.
+2. **Vagues Mon Essentiel** : lignes de vague et arcs fluides inspirés du logo structurent séparateurs, indicateurs et progressions.
+3. **Capsules de pratique** : les exercices, avertissements et validations prennent la forme de capsules de verre coloré, à bords doux et lumineux.
 
 ### Philosophie d’interaction
 
-L’interface répond avec calme et précision. Les exercices se cochent uniquement après une action explicite ; les quiz donnent un retour immédiat et pédagogique, jamais punitif. Les sections extensibles n’occultent pas la progression : l’apprenant voit toujours les prochaines étapes et peut revenir à une notion sans perdre son avancement.
+Les transitions sont souples, rapides et informatives. Le clic sur une mission fait apparaître une confirmation discrète ; le bac à sable traduit immédiatement le code en aperçu. Les contrôles au clavier restent instantanés. Les actions importantes ne se cachent jamais derrière une animation longue.
 
 ### Animation
 
-Les animations sont discrètes et utiles : apparition en fondu vertical de 180–240 ms lors d’un changement de module, mise en évidence brève d’un jalon validé, et expansion souple des corrigés. Les transitions n’animent que l’opacité et la transformation. Tous les effets décoratifs respectent `prefers-reduced-motion` et les interactions au clavier sont instantanées.
+Les blobs utilisent des trajectoires organiques de 18 à 30 secondes et respectent `prefers-reduced-motion`. Les surfaces flottantes entrent en fondu avec translation de 10 px, les boutons réagissent par une légère réduction à l’appui et les zones de code affichent une lueur douce pendant leur exécution. Les animations sont limitées à `transform`, `opacity` et les gradients de fond pour préserver la fluidité.
 
 ### Système typographique
 
-Les titres utilisent **DM Sans** dans des graisses fortes pour une voix nette, contemporaine et pragmatique. Le texte long utilise **Source Serif 4** pour le confort de lecture et l’esprit éditorial. Le code s’affiche en **IBM Plex Mono**, avec une taille légèrement augmentée et un interlignage généreux. Les titres de module sont courts, francs et orientés action ; les sous-titres expliquent le bénéfice concret.
+**Plus Jakarta Sans** porte les titres, boutons et navigations avec une présence contemporaine et nette. **DM Sans** assure l’interface et les explications courtes. **IBM Plex Mono** reste réservé au code, aux commandes et aux valeurs techniques. Les titres annoncent l’action ; les explications la décomposent sans jargon non défini.
 
 ### Essence de marque
 
-**Une formation-atelier qui transforme un novice complet en créateur capable de reconstruire des outils de pilotage BTL concrets, étape par étape.**
+**ME Academy by Eldo est une école de pratique numérique immersive qui transforme un débutant absolu en créateur autonome d’applications opérationnelles.**
 
-Personnalité : **méthodique, rassurante, opérationnelle**.
+Personnalité : **immersive, patiente, exigeante**.
 
 ### Voix de marque
 
-Les titres, appels à l’action et microcopies sont précis, encourageants et ancrés dans l’action. Ils évitent le jargon non expliqué et ne promettent pas de raccourci magique.
+La voix s’adresse directement à l’apprenant, explique chaque mot avant de l’utiliser et valorise la vérification plutôt que la vitesse.
 
-> « Ouvrez le terminal : vous allez installer votre premier outil de travail. »
+> « Écrivez votre première balise. Vous venez de donner une structure à votre page. »
 
-> « Votre tableau existe maintenant. Vérifiez-le, puis améliorez-le comme un professionnel. »
+> « Lancez l’aperçu. Si le résultat ne correspond pas, c’est une information utile, pas un échec. »
 
 ### Logotype et icône
 
-Le symbole est un **repère de carte stylisé contenant une paire d’accolades**, représentant le passage du terrain BTL vers la construction logicielle. Il est dessiné comme un pictogramme plein, géométrique, sans texte, et reste identifiable à petite taille comme favicon.
+Le logo officiel est le visuel **Mon Essentiel** fourni par l’utilisateur. Il apparaît sans déformation, accompagné de la signature textuelle **ME Academy** et de la mention secondaire **by Eldo**. Les motifs de vague du logo deviennent les accents de progression et les séparateurs ; ils n’essaient pas de redessiner ou de concurrencer le logo.
 
 ### Couleur signature
 
-Le **orange balise `#EF6A3A`** est la couleur d’action propre à la formation. Il balise les exercices, les validations et les appels à faire, sans devenir une couleur de fond dominante.
+Le **bleu vague `#2589C5`** est la couleur propriétaire de ME Academy. Il est soutenu par le cyan lumineux `#69D7FF` pour les états actifs et par le corail `#FF8A76` pour les validations et appels à l’action.
 
-## Décisions de style
+## Style Decisions
 
-La gouttière chronologique devient un élément structurel continu des pages longues ; ses jalons numérotés adoptent la forme d’étiquettes de dossier légèrement inclinées. La typographie applique strictement **DM Sans** pour les titres et commandes, **Source Serif 4** pour les textes de lecture et **IBM Plex Mono** pour le code et les annotations. Le pictogramme de repère de carte avec accolades demeure présent dans l’en-tête et inspire les badges, les annotations et les jalons. Les zones visuelles centrales privilégient désormais les repères de production, les livrables et les étapes de construction plutôt qu’une scène de productivité générique.
+- Le logo Mon Essentiel est l’ancre de marque visible des écrans d’accueil et de navigation, toujours associé à la signature **ME Academy by Eldo**.
+- Les étapes du parcours sont reliées par des arcs et courants ondulés inspirés du mouvement du logo ; une ligne droite seule ne peut pas devenir le motif principal de progression.
+- Le corail `#FF8A76` est réservé aux appels à l’action majeurs, aux validations et aux moments d’énergie, afin de conserver sa valeur de signal chaud.

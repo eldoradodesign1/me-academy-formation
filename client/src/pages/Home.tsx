@@ -1,9 +1,10 @@
-/** Cahier de terrain — interface éditoriale, asymétrique et orientée progression pour débutants. */
+/** Courants vivants — expérience ME Academy immersive, souple et dédiée à la pratique débutante. */
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import {
   ArrowRight,
   BadgeCheck,
   BarChart3,
+  Braces,
   BookOpen,
   Check,
   CheckCircle2,
@@ -30,6 +31,8 @@ import {
   X,
 } from "lucide-react";
 import { applicationAudits, courseModules, phaseDescriptions, type CourseModule } from "@/lib/courseData";
+import { deepDives } from "@/lib/deepDives";
+import { CodeSandbox } from "@/components/CodeSandbox";
 
 type View = "dashboard" | "course" | "audit" | "projects";
 type Progress = { completedModules: string[]; completedSteps: string[]; quizScores: Record<string, number> };
@@ -135,8 +138,8 @@ export default function Home() {
     <div className="academy-shell">
       <aside className={`academy-sidebar ${mobileMenu ? "academy-sidebar--open" : ""}`}>
         <div className="sidebar-brand">
-          <img src="/manus-storage/btl-academy-mark_ea56e4da.png" alt="" className="brand-mark" />
-          <div><strong>BTL<span className="brand-brace">{`{}`}</span>LAB</strong><span>Cahier de terrain</span></div>
+          <img src="/manus-storage/me-academy-mon-essentiel-label_c0563db9.png" alt="Logo Mon Essentiel" className="brand-mark" />
+          <div><strong>ME <span className="brand-brace">A</span>CADEMY</strong><span>by Eldo · Mon Essentiel</span></div>
           <button className="mobile-close" onClick={() => setMobileMenu(false)} aria-label="Fermer le menu"><X size={20} /></button>
         </div>
         <div className="learner-strip"><span className="pulse-dot" /> <span>PARCOURS PERSONNEL</span></div>
@@ -160,7 +163,7 @@ export default function Home() {
       <main className="academy-main">
         <header className="topbar">
           <button className="mobile-menu" onClick={() => setMobileMenu(true)} aria-label="Ouvrir le menu"><Menu size={21} /></button>
-          <div className="topbar-crumb"><span>{view === "course" ? activeModule.phase : "BTL Lab"}</span><b>{view === "dashboard" ? "Votre formation" : view === "audit" ? "Lecture des quatre dépôts" : view === "projects" ? "Feuille de route de reconstruction" : activeModule.title}</b></div>
+          <div className="topbar-crumb"><span>{view === "course" ? activeModule.phase : "ME Academy"}</span><b>{view === "dashboard" ? "Votre formation" : view === "audit" ? "Lecture des quatre dépôts" : view === "projects" ? "Feuille de route de reconstruction" : activeModule.title}</b></div>
           <div className="topbar-status"><span className="status-quiet"><span /> sauvegarde locale active</span><button onClick={() => selectModule(activeModule.id)} className="continue-button">Reprendre <ArrowRight size={15} /></button></div>
         </header>
 
@@ -177,8 +180,8 @@ function Dashboard({ progress, phaseStats, completion, completedCount, totalHour
   const next = courseModules.find((module) => !progress.completedModules.includes(module.id)) || courseModules.at(-1)!;
   return <div className="page-wrap dashboard-page">
     <section className="course-hero">
-      <div className="hero-copy"><p className="eyebrow"><Sparkles size={15} /> Programme complet · 32 semaines</p><h1>Construisez <em>pas à pas</em> les quatre applications.</h1><p>Un parcours conçu pour une personne qui débute : on installe les outils, on apprend à coder, puis on reconstruit les applications BTL avec leurs données, leurs règles et leurs livrables.</p><div className="hero-actions"><button className="action-button" onClick={onStart}><PlayCircle size={18} /> Commencer le parcours</button><a href="#jalons" className="text-action">Voir les jalons <ArrowRight size={16} /></a></div></div>
-      <div className="hero-art"><img src="/manus-storage/btl-course-hero_50b0ec67.png" alt="Poste de travail de développement et carnet de planification" /><div className="workboard"><p><Code2 size={15} /> BTL BUILD BOARD</p><div><span>01</span><b>Installer</b><i>Node + VS Code</i></div><div><span>02</span><b>Construire</b><i>HTML · CSS · JS</i></div><div><span>03</span><b>Livrer</b><i>Tests + GitHub</i></div></div><div className="hero-art__label"><span>PROCHAIN GESTE</span><b>{moduleLabel(next)} · {next.title}</b></div></div>
+      <div className="hero-copy"><div className="hero-brand"><img src="/manus-storage/me-academy-mon-essentiel-label_c0563db9.png" alt="Mon Essentiel" /><span><b>ME Academy</b><i>by Eldo</i></span></div><p className="eyebrow"><Sparkles size={15} /> Programme complet · 32 semaines</p><h1>Construisez <em>pas à pas</em> quatre applications utiles.</h1><p>Un parcours immersif conçu pour une personne qui débute : on installe les outils, on apprend à coder, puis on reconstruit des applications opérationnelles avec leurs données, leurs règles et leurs livrables.</p><div className="hero-actions"><button className="action-button" onClick={onStart}><PlayCircle size={18} /> Commencer le parcours</button><a href="#jalons" className="text-action">Voir les jalons <ArrowRight size={16} /></a></div></div>
+      <div className="hero-art"><img src="/manus-storage/btl-course-hero_50b0ec67.png" alt="Poste de travail de développement et carnet de planification" /><div className="workboard"><p><Code2 size={15} /> ME BUILD BOARD</p><div><span>01</span><b>Installer</b><i>Node + VS Code</i></div><div><span>02</span><b>Construire</b><i>HTML · CSS · JS</i></div><div><span>03</span><b>Livrer</b><i>Tests + GitHub</i></div></div><div className="hero-art__label"><span>PROCHAIN GESTE</span><b>{moduleLabel(next)} · {next.title}</b></div></div>
     </section>
 
     <section className="progress-band" aria-label="Progression personnelle">
@@ -188,7 +191,7 @@ function Dashboard({ progress, phaseStats, completion, completedCount, totalHour
     </section>
 
     <section id="jalons" className="section-heading"><div><p className="eyebrow">TRAJECTOIRE</p><h2>Sept étapes, une montée en compétence continue.</h2></div><p>Ne sautez pas les fondations : chaque phase réutilise concrètement la précédente.</p></section>
-    <section className="phase-timeline">
+    <section className="phase-timeline"><svg className="wave-rail" viewBox="0 0 88 720" preserveAspectRatio="none" aria-hidden="true"><path d="M44 0 C4 70, 84 112, 44 184 S4 298, 44 370 S84 482, 44 554 S4 660, 44 720" /><path className="wave-glow" d="M44 0 C4 70, 84 112, 44 184 S4 298, 44 370 S84 482, 44 554 S4 660, 44 720" /></svg>
       {phaseStats.map((phase, index) => <article key={phase.name} className="phase-row"><div className="phase-marker"><span>{String(index + 1).padStart(2, "0")}</span></div><div className="phase-row__copy"><p>{phase.weeks}</p><h3>{phase.name}</h3><span>{phase.summary}</span></div><div className="phase-row__progress"><b>{phase.done}/{phase.total}</b><span>modules validés</span><i><em style={{ width: `${phase.total ? (phase.done / phase.total) * 100 : 0}%` }} /></i></div></article>)}
     </section>
 
@@ -210,7 +213,7 @@ function CourseView({ module, progress, answers, quizSubmitted, quizScore, quizC
     <div className="lesson-flow">
       <aside className="lesson-rail"><button onClick={() => onOpen("learn")} className={openSection === "learn" ? "is-active" : ""}><span>01</span> Comprendre</button><button onClick={() => onOpen("mission")} className={openSection === "mission" ? "is-active" : ""}><span>02</span> Fabriquer</button><button onClick={() => onOpen("quiz")} className={openSection === "quiz" ? "is-active" : ""}><span>03</span> Vérifier</button></aside>
       <div className="lesson-content">
-        <article className={`learning-panel ${openSection === "learn" ? "is-open" : ""}`}><button className="panel-toggle" onClick={() => onOpen("learn")}><span><BookOpen size={18} /> 01 · Comprendre la notion</span><ChevronDown size={18} /></button>{openSection === "learn" && <div className="panel-body"><div className="learning-intro"><p>Avant de construire, prenez le temps de comprendre la logique. L’objectif n’est pas de reproduire des gestes sans savoir pourquoi ils fonctionnent.</p></div>{module.lesson.map((block) => <section className="lesson-card" key={block.title}><div className="lesson-card__label">{block.label}</div><div><h2>{block.title}</h2><p>{block.body}</p>{block.command && <pre><code>{block.command}</code></pre>}{block.code && <pre><code>{block.code}</code></pre>}{block.warning && <p className="warning-note"><LockKeyhole size={15} /> {block.warning}</p>}</div></section>)}</div>}</article>
+        <LearningPanel module={module} isOpen={openSection === "learn"} onOpen={() => onOpen("learn")} />
 
         <article className={`mission-panel ${openSection === "mission" ? "is-open" : ""}`}><button className="panel-toggle" onClick={() => onOpen("mission")}><span><ClipboardCheck size={18} /> 02 · Mission pratique</span><ChevronDown size={18} /></button>{openSection === "mission" && <div className="panel-body"><div className="mission-heading"><span>MISSION À VERSIONNER</span><h2>{module.exercise.title}</h2><p>{module.exercise.scenario}</p></div><ol className="mission-steps">{module.exercise.steps.map((step, index) => { const id = `${module.id}-step-${index}`; const checked = progress.completedSteps.includes(id); return <li key={id}><button className={checked ? "step-check is-checked" : "step-check"} onClick={() => onToggleStep(module.id, index)} aria-pressed={checked}>{checked ? <Check size={15} /> : String(index + 1)}</button><span>{step}</span></li>; })}</ol><div className="outcome-box"><strong>Résultat attendu</strong><p>{module.exercise.expected}</p></div><div className="bonus-box"><Sparkles size={17} /><div><strong>Aller plus loin</strong><p>{module.exercise.bonus}</p></div></div></div>}</article>
 
@@ -220,6 +223,17 @@ function CourseView({ module, progress, answers, quizSubmitted, quizScore, quizC
 
     <nav className="module-pagination" aria-label="Navigation entre les modules"><button disabled={!previous} onClick={() => previous && onNavigate(previous.id)}><ChevronLeft size={18} /> {previous ? moduleLabel(previous) : "Début"}</button><span>{moduleLabel(module)} / {moduleLabel(courseModules.at(-1)!)}</span><button disabled={!next} onClick={() => next && onNavigate(next.id)}>{next ? moduleLabel(next) : "Fin"} <ChevronRight size={18} /></button></nav>
   </div>;
+}
+
+function LearningPanel({ module, isOpen, onOpen }: { module: CourseModule; isOpen: boolean; onOpen: () => void }) {
+  const detail = deepDives[module.id];
+  return <article className={`learning-panel ${isOpen ? "is-open" : ""}`}><button className="panel-toggle" onClick={onOpen}><span><BookOpen size={18} /> 01 · Comprendre et pratiquer</span><ChevronDown size={18} /></button>{isOpen && <div className="panel-body deep-lesson-body">
+    <div className="learning-intro"><p>{detail?.hook || "Prenez le temps de comprendre la logique avant de construire. Une notion maîtrisée est une action que vous savez expliquer, reproduire et vérifier."}</p></div>
+    {detail && <><section className="learning-route"><div><span>Rythme recommandé</span><h2>{module.duration} de travail guidé</h2><p>Suivez les blocs dans l’ordre. Si une étape reste obscure, recommencez le geste plutôt que de poursuivre sans comprendre.</p></div><ol>{detail.timePlan.map((item) => <li key={`${item.duration}-${item.task}`}><b>{item.duration}</b><span>{item.task}</span></li>)}</ol></section>
+    <section className="vocabulary-section"><div className="section-tag"><Braces size={16} /> VOCABULAIRE À CONNAÎTRE</div><div className="vocabulary-grid">{detail.vocabulary.map((item) => <article key={item.term}><h3>{item.term}</h3><p>{item.definition}</p></article>)}</div></section>
+    <section className="walkthrough-section"><div className="section-tag"><ListChecks size={16} /> DÉMONSTRATION PAS À PAS</div>{detail.walkthrough.map((block, index) => <article className="walkthrough-card" key={block.title}><span className="walkthrough-number">{String(index + 1).padStart(2, "0")}</span><div><h2>{block.title}</h2><p>{block.body}</p>{block.code && <pre><code>{block.code}</code></pre>}</div></article>)}</section>
+    <section className="error-lab"><div><p className="section-tag"><ShieldCheck size={16} /> LABORATOIRE D’ERREURS</p><h2>Les blocages normaux, et la manière de les traiter.</h2><p>Rencontrer une erreur fait partie de l’apprentissage. L’important est de pouvoir la lire, l’isoler et décider de la prochaine action sûre.</p></div><div>{detail.errorLab.map((item) => <details key={item.error}><summary>{item.error}<ChevronDown size={17} /></summary><p>{item.response}</p></details>)}</div></section>
+    <CodeSandbox practicePrompt={detail.practicePrompt} /></>}</div>}</article>;
 }
 
 function AuditView({ onSelect }: { onSelect: (id: string) => void }) {
