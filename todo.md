@@ -14,3 +14,7 @@
 - [x] Concevoir un sélecteur de thème entièrement personnalisé et accessible.
 - [x] Ajouter les thèmes clair et sombre, avec adaptation automatique de la variante de logo.
 - [x] Vérifier les contrôles personnalisés et les deux thèmes sur ordinateur et mobile.
+- [x] Retirer tout fond résiduel, contour carré et halo de la version couleur du pictogramme Mon Essentiel.
+- [x] Retirer tout fond résiduel, contour carré et halo de la version monochrome blanche du pictogramme Mon Essentiel.
+- [x] Créer un favicon transparent et net dérivé du pictogramme détouré.
+- [x] Référencer le favicon et les logos corrigés dans ME Academy, puis contrôler leur rendu sur fond clair et sombre.
