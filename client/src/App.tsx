@@ -1,25 +1,15 @@
 /** ME Academy by Eldo — enveloppe immersive dotée de composants dessinés sur mesure et de thèmes adaptatifs. */
 import NotFound from "@/pages/NotFound";
-import { Route, Router as WouterRouter, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 
 
 function Router() {
-  const githubPagesBase = window.location.hostname.endsWith(".github.io")
-    ? "/me-academy-formation"
-    : undefined;
-  return (
-    <WouterRouter base={githubPagesBase}>
-      <Switch>
-        <Route path={"/"} component={Home} />
-        <Route path={"/404"} component={NotFound} />
-        {/* Final fallback route */}
-        <Route component={NotFound} />
-      </Switch>
-    </WouterRouter>
-  );
+  const githubPagesBase = window.location.hostname.endsWith(".github.io") ? "/me-academy-formation" : "";
+  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+  const homePath = githubPagesBase || "/";
+  return pathname === homePath ? <Home /> : <NotFound />;
 }
 
 // NOTE: About Theme
