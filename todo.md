@@ -20,8 +20,8 @@
 - [x] Référencer le favicon et les logos corrigés dans ME Academy, puis contrôler leur rendu sur fond clair et sombre.
 - [x] Extraire déterministiquement le pictogramme depuis le logo source et créer des PNG à canal alpha réel, sans damier incorporé.
 - [x] Référencer les PNG alpha réels dans l’interface et le favicon, puis contrôler le rendu sombre.
-- [ ] Vérifier que l’arbre de publication et l’historique ne contiennent aucun jeton ni fichier de secret.
-- [ ] Configurer le dépôt public `eldoradodesign1/me-academy-formation` comme destination de publication.
-- [ ] Pousser la formation ME Academy sans jeton, secret ou fichier sensible dans l’historique.
-- [ ] Construire et publier la version statique via une branche GitHub Pages.
-- [ ] Activer GitHub Pages, vérifier l’URL publique et communiquer le lien de consultation.
+- [x] Vérifier que l’arbre de publication et l’historique ne contiennent aucun jeton ni fichier de secret.
+- [x] Configurer le dépôt public `eldoradodesign1/me-academy-formation` comme destination de publication.
+- [x] Pousser la formation ME Academy sans jeton, secret ou fichier sensible dans l’historique.
+- [x] Construire et publier la version statique via une branche GitHub Pages.
+- [x] Activer GitHub Pages, vérifier l’URL publique et communiquer le lien de consultation.
